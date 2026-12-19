@@ -15,6 +15,12 @@ navLinks?.querySelectorAll("a").forEach((link) => {
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && dialog?.open) dialog.close();
   });
+
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 });
 
 const dialog = document.querySelector(".access-dialog");

@@ -25,3 +25,7 @@ The site is static and can be deployed on GitHub Pages or any static hosting pro
 ## Quality
 
 Run `npm run check` before committing. Use `npm start` for local preview.
+
+## Hosting
+
+The project also includes `netlify.toml` for Netlify static hosting. GitHub Pages is supported through `.github/workflows/pages.yml` once Pages is enabled.

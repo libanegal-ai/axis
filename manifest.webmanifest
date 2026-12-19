@@ -1,0 +1,11 @@
+{
+  "name": "AXIS — Global Electric Mobility Intelligence",
+  "short_name": "AXIS",
+  "description": "Global electric mobility intelligence ecosystem.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07100d",
+  "theme_color": "#07100d",
+  "icons": []
+}
