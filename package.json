@@ -5,6 +5,7 @@
   "description": "AXIS global electric mobility intelligence website",
   "scripts": {
     "start": "python3 -m http.server 4173",
-    "check": "node --check script.js"
+    "check": "node --check script.js && node --check dashboard.js",
+    "serve": "python3 -m http.server 4173"
   }
 }

@@ -21,3 +21,7 @@ Open `http://localhost:4173`.
 ## Deployment
 
 The site is static and can be deployed on GitHub Pages or any static hosting provider. Deploy the repository root as the published directory.
+
+## Quality
+
+Run `npm run check` before committing. Use `npm start` for local preview.

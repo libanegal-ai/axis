@@ -9,6 +9,9 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+.skip-link { position: fixed; z-index: 100; left: 12px; top: -60px; padding: 10px 14px; background: var(--lime); color: var(--ink); font-weight: 700; }
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 body {
   margin: 0;
   background: var(--paper);
@@ -504,4 +507,9 @@ footer > span { justify-self: end; color: #69776f; font-family: "DM Mono", monos
   .chart-wrap { height: 200px; }
   .dash-table-card { overflow-x: auto; }
   .dash-table { min-width: 620px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

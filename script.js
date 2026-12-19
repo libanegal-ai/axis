@@ -11,6 +11,10 @@ navLinks?.querySelectorAll("a").forEach((link) => {
     navLinks.classList.remove("open");
     menuButton?.setAttribute("aria-expanded", "false");
   });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && dialog?.open) dialog.close();
+  });
 });
 
 const dialog = document.querySelector(".access-dialog");
@@ -37,15 +41,21 @@ accessForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const result = accessForm.querySelector(".form-result");
   const submitButton = accessForm.querySelector("button[type='submit']");
+  const formData = new FormData(accessForm);
+  const subject = encodeURIComponent(`AXIS access request - ${formData.get("organization")}`);
+  const body = encodeURIComponent([
+    `Work email: ${formData.get("email")}`,
+    `Organization: ${formData.get("organization")}`,
+    `Interest: ${formData.get("interest")}`
+  ].join("\n"));
   submitButton.disabled = true;
-  submitButton.firstChild.textContent = "Request received ";
-  result.textContent = "We will contact you with your AXIS access.";
-  accessForm.reset();
+  submitButton.firstChild.textContent = "Open email ";
+  result.textContent = "Opening your email client to send the request.";
+  window.location.href = `mailto:hello@axis.global?subject=${subject}&body=${body}`;
   window.setTimeout(() => {
-    dialog?.close();
     submitButton.disabled = false;
     submitButton.firstChild.textContent = "Submit request ";
-  }, 1800);
+  }, 1200);
 });
 
 const regionNodes = document.querySelectorAll(".node");
