@@ -340,6 +340,53 @@ footer > span { justify-self: end; color: #69776f; font-family: "DM Mono", monos
 .data-table td { font-size: 14px; }
 .trend-up { color: #557a24; font-family: "DM Mono", monospace; }
 
+.dashboard-body { background: #0a100e; color: #edf0e9; }
+.dashboard-shell { min-height: 100vh; display: grid; grid-template-columns: 230px 1fr; }
+.dash-sidebar { min-height: 100vh; padding: 26px 22px; border-right: 1px solid rgba(255,255,255,.09); background: #07100d; position: sticky; top: 0; }
+.dash-sidebar .brand { margin-bottom: 48px; }
+.dash-nav { display: grid; gap: 6px; }
+.dash-nav a { height: 42px; display: flex; align-items: center; gap: 12px; padding: 0 12px; color: #829087; border-radius: 3px; font-size: 12px; }
+.dash-nav a.active, .dash-nav a:hover { color: #fff; background: rgba(185,246,60,.08); }
+.dash-nav i { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
+.dash-sidebar-footer { position: absolute; left: 22px; right: 22px; bottom: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.09); color: #6f7d76; font-size: 10px; }
+.dash-main { min-width: 0; padding: 28px 32px 48px; }
+.dash-topbar { height: 46px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.dash-topbar h1 { margin: 0; font-size: 24px; letter-spacing: -.03em; }
+.dash-controls { display: flex; align-items: center; gap: 10px; }
+.dash-controls select { height: 38px; border: 1px solid rgba(255,255,255,.12); background: #0d1713; color: #cbd4ce; border-radius: 3px; padding: 0 32px 0 12px; font: inherit; font-size: 11px; }
+.dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.kpi { min-height: 128px; padding: 18px; border: 1px solid rgba(255,255,255,.09); background: #0d1713; border-radius: 3px; }
+.kpi small { color: #7f8d86; font-family: "DM Mono", monospace; font-size: 9px; text-transform: uppercase; }
+.kpi strong { display: block; margin: 22px 0 8px; font-family: "DM Mono", monospace; font-size: 28px; font-weight: 400; }
+.kpi span { color: #94a29b; font-size: 10px; }
+.kpi span b { color: var(--lime); margin-right: 5px; }
+.dash-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 12px; }
+.dash-card { border: 1px solid rgba(255,255,255,.09); background: #0d1713; border-radius: 3px; padding: 18px; }
+.dash-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.dash-card-header h2 { margin: 0; font-size: 13px; }
+.dash-card-header span { color: #718078; font-family: "DM Mono", monospace; font-size: 9px; }
+.chart-wrap { height: 230px; position: relative; }
+.chart-wrap svg { width: 100%; height: 100%; overflow: visible; }
+.chart-grid line { stroke: rgba(255,255,255,.07); stroke-width: 1; }
+.chart-area { fill: rgba(185,246,60,.07); }
+.chart-line { fill: none; stroke: var(--lime); stroke-width: 2; }
+.chart-labels { position: absolute; left: 0; right: 0; bottom: -4px; display: flex; justify-content: space-between; color: #647168; font-family: "DM Mono", monospace; font-size: 8px; }
+.market-list { display: grid; gap: 4px; }
+.market-row { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; min-height: 54px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.market-row:last-child { border-bottom: 0; }
+.market-row .rank { color: #637169; font-family: "DM Mono", monospace; font-size: 9px; }
+.market-row strong { display: block; font-size: 12px; }
+.market-row small { color: #718078; font-size: 9px; }
+.market-row b { color: var(--lime); font-family: "DM Mono", monospace; font-size: 11px; font-weight: 400; }
+.dash-table-card { grid-column: 1 / -1; margin-top: 12px; }
+.dash-table { width: 100%; border-collapse: collapse; }
+.dash-table th { height: 38px; color: #718078; font-family: "DM Mono", monospace; font-size: 8px; text-transform: uppercase; text-align: left; border-bottom: 1px solid rgba(255,255,255,.09); }
+.dash-table td { height: 54px; border-bottom: 1px solid rgba(255,255,255,.06); color: #cbd4ce; font-size: 11px; }
+.dash-table td:first-child { color: #fff; font-weight: 600; }
+.signal-pill { display: inline-flex; align-items: center; gap: 7px; color: var(--lime); }
+.signal-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px rgba(185,246,60,.5); }
+.dash-mobile-menu { display: none; }
+
 .access-dialog {
   width: min(520px, calc(100vw - 32px));
   border: 1px solid rgba(185,246,60,.24);
@@ -428,4 +475,33 @@ footer > span { justify-self: end; color: #69776f; font-family: "DM Mono", monos
   .feature-list article:last-child { border-bottom: 0; }
   .feature-list h2 { margin-top: 32px; }
   .data-table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+
+@media (max-width: 900px) {
+  .dashboard-shell { grid-template-columns: 74px 1fr; }
+  .dash-sidebar { padding: 22px 15px; }
+  .dash-sidebar .brand span, .dash-nav a span, .dash-sidebar-footer { display: none; }
+  .dash-sidebar .brand { justify-content: center; margin-bottom: 42px; }
+  .dash-nav a { justify-content: center; padding: 0; }
+  .dash-main { padding: 20px; }
+  .dash-kpis { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid { grid-template-columns: 1fr; }
+  .dash-table-card { grid-column: auto; }
+}
+
+@media (max-width: 620px) {
+  .dashboard-shell { display: block; }
+  .dash-sidebar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; min-height: 64px; height: 64px; padding: 8px 12px; border-right: 0; border-top: 1px solid rgba(255,255,255,.09); }
+  .dash-sidebar .brand, .dash-sidebar-footer { display: none; }
+  .dash-nav { height: 48px; grid-template-columns: repeat(4, 1fr); }
+  .dash-nav a { height: 48px; }
+  .dash-main { padding: 18px 14px 82px; }
+  .dash-topbar { align-items: flex-start; height: auto; }
+  .dash-controls select { max-width: 130px; }
+  .dash-kpis { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .kpi { min-height: 112px; padding: 14px; }
+  .kpi strong { font-size: 22px; }
+  .chart-wrap { height: 200px; }
+  .dash-table-card { overflow-x: auto; }
+  .dash-table { min-width: 620px; }
 }

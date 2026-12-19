@@ -8,6 +8,7 @@ AXIS is a responsive global electric mobility intelligence website.
 - `platform.html` - platform overview
 - `intelligence.html` - intelligence and live signals
 - `network.html` - network coverage
+- `dashboard.html` - interactive intelligence dashboard
 
 ## Run locally
 

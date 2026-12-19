@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07100d" />
+  <title>Dashboard — AXIS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2307100d'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23b9f63c'/%3E%3Cpath d='M16 5v22M5 16h22' stroke='%23b9f63c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <aside class="dash-sidebar">
+      <a class="brand" href="./index.html" aria-label="AXIS home">
+        <svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="16"></circle><path d="M19 3v32M3 19h32M7.7 7.7l22.6 22.6M30.3 7.7L7.7 30.3"></path></svg>
+        <span>AXIS</span>
+      </a>
+      <nav class="dash-nav" aria-label="Dashboard">
+        <a class="active" href="#"><i></i><span>Overview</span></a>
+        <a href="./intelligence.html"><i></i><span>Intelligence</span></a>
+        <a href="./network.html"><i></i><span>Network</span></a>
+        <a href="./platform.html"><i></i><span>Platform</span></a>
+      </nav>
+      <div class="dash-sidebar-footer">LIVE SYSTEM<br />SYNC 18:20 UTC</div>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-topbar">
+        <h1>Global overview</h1>
+        <div class="dash-controls">
+          <select id="regionFilter" aria-label="Select region">
+            <option value="Global">Global</option>
+            <option value="Europe">Europe</option>
+            <option value="North America">North America</option>
+            <option value="Asia Pacific">Asia Pacific</option>
+          </select>
+          <select id="periodFilter" aria-label="Select period">
+            <option value="12M">12 months</option>
+            <option value="6M">6 months</option>
+            <option value="3M">3 months</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="dash-kpis" aria-label="Key metrics">
+        <article class="kpi"><small>EV fleet</small><strong id="fleetMetric">18.6M</strong><span><b>+12.4%</b> year over year</span></article>
+        <article class="kpi"><small>Public charge points</small><strong id="chargeMetric">12.4K</strong><span><b>+14.1%</b> year over year</span></article>
+        <article class="kpi"><small>Grid demand</small><strong id="gridMetric">68.2 GW</strong><span><b>+3.4%</b> quarter over quarter</span></article>
+        <article class="kpi"><small>Market velocity</small><strong id="velocityMetric">7.8</strong><span><b>+0.6</b> vs. previous period</span></article>
+      </section>
+
+      <section class="dash-grid">
+        <article class="dash-card">
+          <header class="dash-card-header"><h2>EV adoption velocity</h2><span id="chartPeriod">12 MONTHS</span></header>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 700 230" preserveAspectRatio="none" role="img" aria-label="EV adoption line chart">
+              <g class="chart-grid">
+                <line x1="0" y1="40" x2="700" y2="40"></line><line x1="0" y1="90" x2="700" y2="90"></line><line x1="0" y1="140" x2="700" y2="140"></line><line x1="0" y1="190" x2="700" y2="190"></line>
+              </g>
+              <path id="chartArea" class="chart-area" d="M0 190 C50 184 70 172 115 174 S175 158 220 150 S280 158 320 130 S380 136 420 112 S480 118 520 92 S580 82 610 68 S660 50 700 42 L700 230 L0 230 Z"></path>
+              <path id="chartLine" class="chart-line" d="M0 190 C50 184 70 172 115 174 S175 158 220 150 S280 158 320 130 S380 136 420 112 S480 118 520 92 S580 82 610 68 S660 50 700 42"></path>
+            </svg>
+            <div class="chart-labels"><span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span><span>SEP</span><span>NOV</span><span>JAN</span></div>
+          </div>
+        </article>
+
+        <article class="dash-card">
+          <header class="dash-card-header"><h2>Market momentum</h2><span>RANKED</span></header>
+          <div class="market-list">
+            <div class="market-row"><span class="rank">01</span><div><strong>European Union</strong><small>Battery &amp; charging</small></div><b>+8.2%</b></div>
+            <div class="market-row"><span class="rank">02</span><div><strong>United States</strong><small>Public charging</small></div><b>+14.1%</b></div>
+            <div class="market-row"><span class="rank">03</span><div><strong>China</strong><small>EV registrations</small></div><b>+6.7%</b></div>
+            <div class="market-row"><span class="rank">04</span><div><strong>India</strong><small>Fleet adoption</small></div><b>+18.6%</b></div>
+          </div>
+        </article>
+
+        <article class="dash-card dash-table-card">
+          <header class="dash-card-header"><h2>Active market signals</h2><span>UPDATED LIVE</span></header>
+          <table class="dash-table">
+            <thead><tr><th>Signal</th><th>Region</th><th>Category</th><th>Velocity</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Public charging deployment</td><td>United States</td><td>Infrastructure</td><td>+14.1%</td><td><span class="signal-pill">Accelerating</span></td></tr>
+              <tr><td>Battery manufacturing</td><td>European Union</td><td>Supply</td><td>+8.2%</td><td><span class="signal-pill">Accelerating</span></td></tr>
+              <tr><td>EV registrations</td><td>China</td><td>Adoption</td><td>+6.7%</td><td><span class="signal-pill">Stable</span></td></tr>
+              <tr><td>Grid interconnection</td><td>Global</td><td>Energy</td><td>+3.4%</td><td><span class="signal-pill">Watch</span></td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="./dashboard.js"></script>
+</body>
+</html>
